@@ -20,6 +20,8 @@ locals {
 # ABAC (Attribute-Based Access Control) for S3 Bucket
 ###################################################
 
+# INFO: Deprecated attributes
+# - `expected_bucket_owner`
 resource "aws_s3_bucket_abac" "this" {
   region = var.region
 
@@ -80,6 +82,8 @@ resource "aws_s3_bucket_ownership_controls" "this" {
 # INFO: Not supported attributes
 # - `acl`
 # - `access_control_policy.owner.display_name`
+# INFO: Deprecated attributes
+# - `expected_bucket_owner`
 resource "aws_s3_bucket_acl" "this" {
   count = var.object_ownership != "BucketOwnerEnforced" ? 1 : 0
 
@@ -144,6 +148,8 @@ resource "aws_s3_bucket_public_access_block" "this" {
 # CORS (Cross-Origin Resource Sharing) for S3 Bucket
 ###################################################
 
+# INFO: Deprecated attributes
+# - `expected_bucket_owner`
 resource "aws_s3_bucket_cors_configuration" "this" {
   count = length(var.cors_rules) > 0 ? 1 : 0
 
