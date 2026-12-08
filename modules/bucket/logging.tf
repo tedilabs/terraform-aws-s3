@@ -12,6 +12,8 @@ locals {
 
 # INFO: Not supported attributes
 # - `target_grant` (Using ACL is not recommended)
+# INFO: Deprecated attributes
+# - `expected_bucket_owner`
 resource "aws_s3_bucket_logging" "this" {
   count = var.logging.enabled ? 1 : 0
 

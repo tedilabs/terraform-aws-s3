@@ -16,6 +16,8 @@ locals {
 # Versioning for S3 Bucket
 ###################################################
 
+# INFO: Deprecated attributes
+# - `expected_bucket_owner`
 resource "aws_s3_bucket_versioning" "this" {
   region = var.region
 
@@ -41,6 +43,7 @@ resource "aws_s3_bucket_versioning" "this" {
 ###################################################
 
 # INFO: Deprecated attributes
+# - `expected_bucket_owner`
 # - `token`
 resource "aws_s3_bucket_object_lock_configuration" "this" {
   count = var.object_lock.enabled ? 1 : 0
@@ -74,6 +77,8 @@ resource "aws_s3_bucket_object_lock_configuration" "this" {
 # Lifecycle Rules for S3 Bucket
 ###################################################
 
+# INFO: Deprecated attributes
+# - `expected_bucket_owner`
 resource "aws_s3_bucket_lifecycle_configuration" "this" {
   count = length(var.lifecycle_rules) > 0 ? 1 : 0
 

@@ -162,7 +162,7 @@ output "access_control" {
       restrict_public_buckets_enabled = aws_s3_bucket_public_access_block.this.restrict_public_buckets
     }
     cors_rules = {
-      for rule in try(one(aws_s3_bucket_cors_configuration.this[*]).cors_rule, []) :
+      for rule in try(aws_s3_bucket_cors_configuration.this[0].cors_rule, []) :
       rule.id => {
         allowed_headers = rule.allowed_headers
         allowed_methods = rule.allowed_methods
