@@ -47,10 +47,10 @@ resource "aws_s3tables_table_replication" "this" {
 
 # INFO: Add KMS permissions with `default_service_role.policies` or `default_service_role.inline_policies` if the table is encrypted with KMS.
 module "replication_service_role" {
-  count = (local.replication_enabled && var.replication.default_service_role.enabled) ? 1 : 0
-
   source  = "tedilabs/account/aws//modules/iam-role"
   version = "~> 0.35.0"
+
+  count = (local.replication_enabled && var.replication.default_service_role.enabled) ? 1 : 0
 
   name = coalesce(
     var.replication.default_service_role.name,
