@@ -78,7 +78,7 @@ data "aws_iam_policy_document" "grantee_access" {
 
 module "grantee_role" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.33.0"
+  version = "~> 0.35.0"
 
   name = "access-grants-example-grantee"
 
