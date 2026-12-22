@@ -44,7 +44,7 @@ resource "aws_s3tables_table_bucket_replication" "this" {
 # `default_service_role.inline_policies` if the tables are encrypted with KMS.
 module "replication_service_role" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = (local.replication_enabled && var.replication.default_service_role.enabled) ? 1 : 0
 
