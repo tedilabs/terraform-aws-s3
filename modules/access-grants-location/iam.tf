@@ -152,7 +152,7 @@ data "aws_iam_policy_document" "access" {
 
 module "default_iam_role" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = var.default_iam_role.enabled ? 1 : 0
 

@@ -58,7 +58,7 @@ module "bucket_kms" {
 
 module "kms_key" {
   source  = "tedilabs/secret/aws//modules/kms-key"
-  version = "~> 0.8.2"
+  version = "~> 0.9.0"
 
   name = local.kms_key_name
 
